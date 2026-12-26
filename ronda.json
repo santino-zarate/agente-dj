@@ -1,0 +1,57 @@
+{
+  "ronda_id": "fase1_caso01",
+  "fase": 1,
+  "descripcion": "Fase 1: sacar la ficha de caso01 (segundos, momento musical, BPM, tono, compases, corte de bajo y eventos). Si están a y b (.wav o .mp3), armar una versión parecida para comparar; si no, solo estudiar.",
+  "permitir_examen": false,
+  "formatos_audio": [".wav", ".mp3"],
+  "salidas_subdir": "salidas/fase1_caso01",
+  "recetas": [
+    {
+      "id": "caso01",
+      "tipo": "analizar_y_reconstruir_si_hay_ab",
+      "carpeta_caso": "casos/caso01",
+      "archivo_mix": "mix",
+      "archivo_info": "info.txt",
+      "archivo_a": "a",
+      "archivo_b": "b",
+      "carpeta_efectos": "efectos",
+      "inventariar_otros_casos": true,
+      "analisis": {
+        "sample_rate_analisis": 22050,
+        "ventana_desde_info_txt": true,
+        "margen_ventana_s": 8.0,
+        "umbral_set_completo_s": 120.0,
+        "paso_escaneo_completo_s": 15.0,
+        "max_candidatos_transicion": 8,
+        "banda_bajo_hz": [20, 150],
+        "banda_medios_hz": [150, 2500],
+        "banda_agudos_hz": [2500, 10000],
+        "umbral_corte_bajo_db": 6.0,
+        "min_duracion_corte_bajo_s": 0.4,
+        "umbral_silencio_db": -38.0,
+        "min_duracion_pausa_s": 0.25,
+        "detectar_eventos_estimados": true
+      },
+      "reconstruccion": {
+        "solo_si_existen_a_y_b": true,
+        "sample_rate_salida": 44100,
+        "exportar_mp3": true,
+        "bitrate_mp3": "192k",
+        "auto_alinear_con_mix": true,
+        "ajustar_tempo_a_mix": true,
+        "bpm_objetivo": null,
+        "inicio_a_s": null,
+        "inicio_b_s": null,
+        "inicio_transicion_en_mezcla_s": null,
+        "duracion_transicion_s": null,
+        "curva_crossfade": "equal_power",
+        "aplicar_corte_bajo_medido": true,
+        "frecuencia_corte_bajo_hz": 160.0,
+        "orden_filtro_bajo": 4,
+        "aplicar_corte_bajo_en": "a",
+        "efectos": [],
+        "normalizar_pico_db": -1.0
+      }
+    }
+  ]
+}
